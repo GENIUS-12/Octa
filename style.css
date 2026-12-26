@@ -698,3 +698,7 @@ footer small { font-size: 10px; }
   .result-line { gap: 10px; }
   .quick-links { flex-wrap: wrap; }
 }
+#contact a, footer a {
+  color: #38d9ee;
+  text-decoration: none;
+}
