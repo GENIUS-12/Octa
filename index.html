@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>OCTATECH — Explore Technology</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#"><span>OCTA</span>TECH<span class="dot">.</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+  <nav id="mainNav">
+    <a href="#devices">Phones</a>
+    <a href="#compare">Compare</a>
+    <a href="#finder">Device finder</a>
+    <a href="#news">News</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-btn" id="favoritesNav">♡ <span>Saved</span></button>
+    <button class="primary small" id="compareNav">Compare <b id="compareCount">0</b></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">YOUR TECHNOLOGY COMPANION</p>
+      <h1>Know your next<br><span>device better.</span></h1>
+      <p>Explore detailed specifications, compare devices and discover the latest in mobile technology.</p>
+
+      <div class="hero-search">
+        <span>⌕</span>
+        <input id="heroSearch" placeholder="Search phones, brands or chipsets..." autocomplete="off">
+        <button class="primary" id="searchBtn">Search</button>
+      </div>
+
+      <div class="quick-links">
+        <span>Popular:</span>
+        <button data-query="Samsung">Samsung</button>
+        <button data-query="iPhone">iPhone</button>
+        <button data-query="Google">Google Pixel</button>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="glow"></div>
+      <div class="phone phone-back"></div>
+      <div class="phone phone-front">
+        <div class="camera"></div>
+        <div class="screen-time">09:41</div>
+        <div class="screen-caption">The next<br>big thing.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><strong id="deviceTotal">0</strong><span>Devices in demo database</span></div>
+    <div><strong>12+</strong><span>Specification categories</span></div>
+    <div><strong>3</strong><span>Devices per comparison</span></div>
+  </section>
+
+  <section class="section" id="devices">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">EXPLORE THE DATABASE</p>
+        <h2>Find your device</h2>
+        <p class="muted">Search, filter and explore device specifications.</p>
+      </div>
+
+      <select id="sortSelect" aria-label="Sort devices">
+        <option value="popular">Most popular</option>
+        <option value="newest">Newest first</option>
+        <option value="priceLow">Price: low to high</option>
+        <option value="priceHigh">Price: high to low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+
+    <div class="toolbar">
+      <input id="deviceSearch" placeholder="Search device name, brand, chipset...">
+      <select id="brandFilter"><option value="all">All brands</option></select>
+
+      <select id="networkFilter">
+        <option value="all">Any network</option>
+        <option>5G</option>
+        <option>4G</option>
+      </select>
+
+      <select id="priceFilter">
+        <option value="all">Any price</option>
+        <option value="under500">Under ₦500,000</option>
+        <option value="500to1m">₦500,000 – ₦1m</option>
+        <option value="over1m">Above ₦1m</option>
+      </select>
+
+      <button class="outline" id="clearFilters">Reset</button>
+    </div>
+
+    <div class="category-pills" id="categoryPills">
+      <button class="selected" data-category="All">All devices</button>
+      <button data-category="Flagship">Flagships</button>
+      <button data-category="Mid-range">Mid-range</button>
+      <button data-category="Budget">Budget</button>
+    </div>
+
+    <div class="result-line">
+      <span id="resultCount"></span>
+      <button class="text-btn" id="favoritesOnly">♡ Show saved devices</button>
+    </div>
+
+    <div class="device-grid" id="deviceGrid"></div>
+    <p class="empty hidden" id="emptyState">No devices match those filters. Try changing your search.</p>
+  </section>
+
+  <section class="section finder-section" id="finder">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">SMART DEVICE FINDER</p>
+        <h2>Find a phone that fits</h2>
+        <p class="muted">Set your preferences to narrow down the database.</p>
+      </div>
+    </div>
+
+    <div class="finder-panel">
+      <label>Maximum budget
+        <select id="budget">
+          <option value="99999999">Any budget</option>
+          <option value="300000">₦300,000</option>
+          <option value="500000">₦500,000</option>
+          <option value="1000000">₦1,000,000</option>
+          <option value="2000000">₦2,000,000</option>
+        </select>
+      </label>
+
+      <label>Priority
+        <select id="priority">
+          <option value="any">Any feature</option>
+          <option value="camera">Camera</option>
+          <option value="battery">Battery</option>
+          <option value="performance">Performance</option>
+          <option value="display">Display</option>
+        </select>
+      </label>
+
+      <label>Network
+        <select id="finderNetwork">
+          <option value="all">Any</option>
+          <option>5G</option>
+          <option>4G</option>
+        </select>
+      </label>
+
+      <button class="primary" id="findDevices">Find devices</button>
+    </div>
+
+    <div id="finderResults" class="finder-results"></div>
+  </section>
+
+  <section class="section compare-section" id="compare">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">SIDE-BY-SIDE ANALYSIS</p>
+        <h2>Compare devices</h2>
+        <p class="muted">Select up to three devices from the database.</p>
+      </div>
+
+      <button class="outline" id="clearCompare">Clear comparison</button>
+    </div>
+
+    <div class="compare-selectors" id="compareSelectors"></div>
+
+    <div class="table-wrap" id="comparisonTable">
+      <p class="muted">Choose devices above to see their specifications side by side.</p>
+    </div>
+  </section>
+
+  <section class="section news-section" id="news">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">THE LATEST</p>
+        <h2>Technology desk</h2>
+        <p class="muted">A sample editorial area ready for real news integration.</p>
+      </div>
+    </div>
+
+    <div class="news-grid">
+      <article class="news-card">
+        <div class="news-art art-one">TECH<br>NEWS</div>
+        <div class="news-body">
+          <span class="eyebrow">BUYING GUIDE</span>
+          <h3>What to check before buying a used smartphone</h3>
+          <p>Learn about battery health, display condition, network support and device history.</p>
+          <span class="muted">Editorial demo · 4 min read</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-art art-two">5G<br>READY</div>
+        <div class="news-body">
+          <span class="eyebrow">EXPLAINER</span>
+          <h3>Understanding 5G bands and network compatibility</h3>
+          <p>Why supported bands matter when choosing a phone for your network.</p>
+          <span class="muted">Editorial demo · 5 min read</span>
+        </div>
+      </article>
+
+      <article class="news-card">
+        <div class="news-art art-three">SMART<br>CHOICE</div>
+        <div class="news-body">
+          <span class="eyebrow">TECH BASICS</span>
+          <h3>AMOLED vs LCD: what is the difference?</h3>
+          <p>A simple guide to display technology, brightness and refresh rates.</p>
+          <span class="muted">Editorial demo · 3 min read</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section contact-section" id="contact">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Contact OCTATECH</h2>
+        <p class="muted">Have questions, suggestions or business enquiries? We'd love to hear from you.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+
+      <a href="mailto:srixtgrint@gmail.com" class="contact-card">
+        <span class="contact-icon">✉</span>
+        <div>
+          <h3>Email Us</h3>
+          <p>srixtgrint@gmail.com</p>
+        </div>
+      </a>
+
+      <a href="tel:+2347048799193" class="contact-card">
+        <span class="contact-icon">☎</span>
+        <div>
+          <h3>Call Us</h3>
+          <p>+234 704 879 9193</p>
+        </div>
+      </a>
+
+      <a href="https://wa.me/2347048799193" target="_blank" rel="noopener" class="contact-card">
+        <span class="contact-icon">◉</span>
+        <div>
+          <h3>WhatsApp</h3>
+          <p>Chat with OCTATECH</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <a class="brand" href="#"><span>OCTA</span>TECH<span class="dot">.</span></a>
+  <p>Device knowledge for smarter decisions.</p>
+
+  <p>
+    <a href="mailto:srixtgrint@gmail.com">Email</a> |
+    <a href="tel:+2347048799193">Call</a> |
+    <a href="https://wa.me/2347048799193" target="_blank" rel="noopener">WhatsApp</a>
+  </p>
+
+  <small>Demo database only. Prices and specifications are illustrative and should be verified before purchase.</small>
+</footer>
+
+<div class="modal hidden" id="deviceModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
