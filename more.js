@@ -61,6 +61,7 @@ const decorate = () => $("deviceGrid").querySelectorAll(".device-card").forEach(
   if (card.querySelector(".quick")) return;
   const d = devices.find(x => x.id === Number(card.querySelector("[data-fav]").dataset.fav));
   card.querySelector(".device-placeholder").innerHTML = phone(colour[d.brand] || "#667487");
+  if (/^\d+$/.test(d.name)) card.querySelector("h3").textContent = `${d.brand} ${d.name}`;
   const mah = d.battery.match(/\d+mAh/);
   card.querySelector(".device-price").insertAdjacentHTML("beforebegin",
     `<ul class="quick"><li>📱 ${d.display.split("-")[0]}″</li><li>📷 ${d.rear.split(" ")[0]}</li><li>⚙️ ${d.ram.split(" ")[0]} RAM</li><li>🔋 ${mah ? mah[0] : "n/a"}</li></ul>`);
