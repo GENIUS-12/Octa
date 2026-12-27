@@ -1,0 +1,19 @@
+.diff-toggle { display: inline-block; margin-top: 16px; font-size: 13px; }
+.show-diff tr.diff td { background: #38d8ed2e; }
+.scores { display: grid; gap: 8px; font-size: 12px; margin-bottom: 8px; }
+.scores div { display: grid; grid-template-columns: 60px 1fr 28px; gap: 8px; align-items: center; }
+.scores meter { width: 100%; }
+.scores button { justify-self: start; }
+.best { width: 100%; margin: 0; }
+.news-card { cursor: pointer; }
+.device-visual img { mix-blend-mode: normal; }
+
+body.light { --bg:#f5f7fb; --panel:#fff; --line:#d5dde8; --text:#111a28; --muted:#526075; --cyan:#007c91; }
+body.light :is(.topbar,.hero,.stats,.finder-section,.compare-section,.spec-table,.spec-table th,.modal-card,
+  .hero-search,.toolbar input,select,.category-pills button,.view-btn,.compare-btn,.finder-chip,
+  .detail-tabs button,.device-visual,.detail-art,#contact .contact-card) { background:#fff; color:#111a28; border-color:#d5dde8; }
+body.light :is(.brand,nav a,.icon-btn,.text-btn,.outline,.hero-search input,.quick-links button,
+  .contact-card h3,.finder-panel label,.news-body p,.hero-copy>p) { color:#111a28; }
+body.light .primary, body.light .compare-btn.added { background:#007c91; color:#fff; }
+body.light #contact a, body.light footer a { color:#007c91; }
+body.light .category-pills button.selected, body.light .detail-tabs button.active { border: 2px solid #007c91; }
