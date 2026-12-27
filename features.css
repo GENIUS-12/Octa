@@ -17,3 +17,10 @@ body.light :is(.brand,nav a,.icon-btn,.text-btn,.outline,.hero-search input,.qui
 body.light .primary, body.light .compare-btn.added { background:#007c91; color:#fff; }
 body.light #contact a, body.light footer a { color:#007c91; }
 body.light .category-pills button.selected, body.light .detail-tabs button.active { border: 2px solid #007c91; }
+body.light .category-pills button.selected,
+body.light .detail-tabs button.active,
+body.light .compare-btn.added {
+  background: #007c91 !important;
+  color: #fff !important;
+  border-color: #007c91 !important;
+}
