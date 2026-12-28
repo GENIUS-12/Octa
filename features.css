@@ -38,3 +38,8 @@ body.light .compare-btn.added {
   .quick { grid-template-columns: 1fr !important; }
 }
 body.light .menu-toggle { color: #111a28; }
+@media (max-width: 650px) {
+  .device-grid { grid-template-columns: 1fr; }
+  .quick { grid-template-columns: 1fr 1fr !important; }
+  .card-actions { flex-direction: row; }
+}
