@@ -37,3 +37,4 @@ body.light .compare-btn.added {
   .card-actions { flex-direction: column; }
   .quick { grid-template-columns: 1fr !important; }
 }
+body.light .menu-toggle { color: #111a28; }
