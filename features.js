@@ -105,3 +105,30 @@ openShared();
 // Installable and offline
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 })();
+// Show more button
+(() => {
+  const step = 8;
+  let limit = step, lastFilters = "";
+  const more = document.createElement("button");
+  more.className = "outline";
+  more.style.cssText = "display:block;margin:24px auto 0";
+  $("deviceGrid").after(more);
+
+  const apply = () => {
+    const filters = ["deviceSearch", "brandFilter", "networkFilter", "priceFilter", "sortSelect"]
+      .map(id => $(id).value).join() + category + onlyFavorites;
+    if (filters !== lastFilters) { limit = step; lastFilters = filters; }
+
+    const cards = [...$("deviceGrid").children];
+    cards.forEach((c, i) => c.style.display = i < limit ? "" : "none");
+
+    const left = cards.length - limit;
+    more.hidden = left <= 0;
+    more.textContent = `Show more (${left} left)`;
+    $("resultCount").textContent = `Showing ${Math.min(limit, cards.length)} of ${cards.length} devices`;
+  };
+
+  more.onclick = () => { limit += step; apply(); };
+  new MutationObserver(apply).observe($("deviceGrid"), { childList: true });
+  apply();
+})();
