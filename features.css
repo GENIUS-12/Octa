@@ -43,3 +43,18 @@ body.light .menu-toggle { color: #111a28; }
   .quick { grid-template-columns: 1fr 1fr !important; }
   .card-actions { flex-direction: row; }
 }
+.device-grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 12px;
+  padding: 6px 0 14px;
+}
+
+.device-grid .device-card {
+  flex: 0 0 min(75%, 260px);
+  scroll-snap-align: start;
+}
+
+.device-grid .quick { grid-template-columns: 1fr 1fr !important; }
+.device-grid .card-actions { flex-direction: row; }
