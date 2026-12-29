@@ -19,3 +19,6 @@ h1,h2,h3,.brand,.stats strong{font-family:'Wix Madefor Display',sans-serif!impor
 .quick .material-symbols-outlined{font-size:15px;vertical-align:-3px}
 @media (max-width:640px){.topbar .icon-btn span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.device-price, .spec-table td {
+  font-family: 'DM Sans', sans-serif;
+}
