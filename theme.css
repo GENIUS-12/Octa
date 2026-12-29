@@ -1,0 +1,21 @@
+/* Stage 1 design. Load AFTER features.css */
+:root{--bg:#0e1416;--panel:#171d1e;--panel2:#1b2122;--line:#3d494c;--text:#dee3e6;--muted:#bcc9cd;--cyan:#4cd7f6;--on:#003640;--high:#252b2d}
+body.light{--bg:#f5fafc;--panel:#fff;--panel2:#e9eff1;--line:#bcc9cd;--text:#171d1e;--muted:#3d494c;--cyan:#00687a;--on:#fff;--high:#e3e9eb}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3,.brand,.stats strong{font-family:'Wix Madefor Display',sans-serif!important;text-wrap:balance}
+.device-price,.spec-table td{font-family:'Red Hat Mono',monospace;font-variant-numeric:tabular-nums}
+:is(body,body.light) :is(.topbar,.hero,.stats,.finder-section,.compare-section,.news-section,.contact-section){background:var(--bg);border-color:var(--line)}
+:is(body,body.light) :is(.device-card,.news-card,.finder-panel,.modal-card,.spec-table,.hero-search,#contact .contact-card){background:var(--panel);color:var(--text);border-color:var(--line);border-radius:16px}
+:is(body,body.light) :is(.device-visual,.detail-art,.spec-table th){background:var(--panel2);color:var(--text)}
+:is(body,body.light) :is(.toolbar input,select,.view-btn,.outline,.finder-chip,.detail-tabs button){background:var(--high);color:var(--text);border-color:var(--line);border-radius:12px}
+:is(body,body.light) :is(.category-pills button){background:var(--panel);color:var(--text);border-color:var(--line);border-radius:999px}
+:is(body,body.light) :is(.primary,.compare-btn.added,.category-pills button.selected,.detail-tabs button.active){background:var(--cyan)!important;color:var(--on)!important;border-color:var(--cyan)!important}
+:is(body,body.light) .compare-btn{border-radius:12px}
+:is(body,body.light) :is(.brand,nav a,.icon-btn,.text-btn,.menu-toggle,.hero-search input,.hero-copy>p,.quick-links button){color:var(--text)}
+:is(body,body.light) :is(.brand span:first-child,.dot,.eyebrow,.hero h1 span,.device-price,.stats strong){color:var(--cyan)}
+/* one search box and one set of brand chips */
+.toolbar #deviceSearch,.toolbar #brandFilter{display:none}
+.toolbar{display:flex;flex-wrap:wrap}
+.quick .material-symbols-outlined{font-size:15px;vertical-align:-3px}
+@media (max-width:640px){.topbar .icon-btn span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
